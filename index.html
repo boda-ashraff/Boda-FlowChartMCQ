@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الرسوم الانسيابية | أساسيات تكنولوجيا المعلومات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+</head>
+<body class="light-mode">
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="logo-text">ماستر الانسياب</span>
+                </div>
+                
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" title="تبديل الوضع الداكن/الفاتح">
+                        <i class="fas fa-moon"></i>
+                        <span class="theme-text">داكن</span>
+                    </button>
+                    
+                    <button id="languageToggle" class="language-toggle" title="تبديل اللغة">
+                        <i class="fas fa-language"></i>
+                        <span class="lang-text">English</span>
+                    </button>
+                </div>
+            </div>
+            
+            <h1 class="quiz-title">اختبار إتقان الرسوم الانسيابية</h1>
+            <p class="quiz-subtitle">أساسيات تكنولوجيا المعلومات - اختبر معرفتك برموز ومنطق الرسوم البيانية الانسيابية</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="quiz-content">
+            <!-- Selection Screen -->
+            <div id="selectionScreen" class="selection-screen">
+                <div class="selection-card">
+                    <div class="selection-header">
+                        <i class="fas fa-cogs"></i>
+                        <h2>إعدادات الاختبار</h2>
+                    </div>
+                    
+                    <div class="selection-body">
+                        <div class="config-section">
+                            <h3><i class="fas fa-sliders-h"></i> اختيار عدد الأسئلة</h3>
+                            <p class="section-description">اختر عدد الأسئلة التي تريد الإجابة عليها.</p>
+                            
+                            <div class="number-selection">
+                                <div class="number-options">
+                                    <button class="number-btn active" data-number="10">10</button>
+                                    <button class="number-btn" data-number="15">15</button>
+                                    <button class="number-btn" data-number="20">20</button>
+                                    <button class="number-btn" data-number="25">25</button>
+                                    <button class="number-btn" data-number="30">30</button>
+                                </div>
+                                
+                                <div class="selected-info">
+                                    <p><i class="fas fa-check-circle"></i> المحدد: <span id="selectedCount">10</span> سؤال</p>
+                                    <p class="info-text">الوقت المقدر: <span id="estimatedTime">5-10 دقائق</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="config-section">
+                            <h3><i class="fas fa-brain"></i> وضع الاختبار</h3>
+                            <p class="section-description">اختر الطريقة التي تريد أداء الاختبار بها.</p>
+                            
+                            <div class="mode-selection">
+                                <div class="mode-option active" data-mode="practice">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <h4>وضع التدريب</h4>
+                                    <p>شاهد التغذية الراجعة الفورية بعد كل سؤال</p>
+                                </div>
+                                <div class="mode-option" data-mode="exam">
+                                    <i class="fas fa-file-alt"></i>
+                                    <h4>وضع الامتحان</h4>
+                                    <p>شاهد النتائج فقط في نهاية الاختبار</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="startQuizBtn" class="btn-primary">
+                                <i class="fas fa-play-circle"></i>
+                                ابدأ الاختبار
+                            </button>
+                            <button id="viewQuestionsBtn" class="btn-secondary">
+                                <i class="fas fa-list"></i>
+                                عرض الأسئلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-database"></i>
+                        <div class="stat-content">
+                            <h3>30</h3>
+                            <p>سؤال متخصص</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-content">
+                            <h3>4 مواضيع</h3>
+                            <p>تغطية شاملة للـ IT</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-content">
+                            <h3>تتبع</h3>
+                            <p>تابع تقدمك التعليمي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card (Hidden Initially) -->
+            <div id="questionCard" class="question-card" style="display: none;">
+                <div class="question-header">
+                    <div class="question-number">
+                        <i class="fas fa-question-circle"></i>
+                        سؤال <span id="qNumber">1</span> من <span id="totalQuestions">10</span>
+                    </div>
+                    <div class="question-status" id="questionStatus">
+                        <i class="fas fa-clock"></i>
+                        <span>لم تتم الإجابة</span>
+                    </div>
+                </div>
+                
+                <h2 id="questionText" class="question-text">
+                    ماذا يمثل شكل المعين في الرسم البياني الانسيابي؟
+                </h2>
+                
+                <!-- Options -->
+                <div id="optionsContainer" class="options-container">
+                    <!-- Options generated by JavaScript -->
+                </div>
+                
+                <!-- Immediate Feedback -->
+                <div id="feedback" class="feedback">
+                    <div class="feedback-content" id="feedbackContent">
+                        <!-- Feedback shown immediately after selection -->
+                    </div>
+                </div>
+                
+                <!-- Explanation -->
+                <div id="explanation" class="explanation">
+                    <div class="explanation-title">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>شرح</span>
+                    </div>
+                    <p id="explanationText">يستخدم شكل المعين لتمثيل نقطة قرار في الرسم الانسيابي.</p>
+                </div>
+                
+                <!-- Progress & Navigation -->
+                <div class="progress-container">
+                    <div id="progressBar" class="progress-bar"></div>
+                    <div class="progress-text">
+                        <span id="currentQuestion">1</span> من <span id="totalQuestionsDisplay">10</span> أسئلة
+                        <span class="progress-percentage" id="progressPercentage">10%</span>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prevBtn" class="nav-btn prev" disabled>
+                        <i class="fas fa-arrow-left"></i>
+                        السابق
+                    </button>
+                    
+                    <button id="nextBtn" class="nav-btn next">
+                        التالي
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <button id="finishBtn" class="nav-btn finish" style="display: none;">
+                        <i class="fas fa-flag-checkered"></i>
+                        إنهاء الاختبار
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Screen (Hidden Initially) -->
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <h2 class="results-title">نتائج الاختبار</h2>
+                
+                <div class="score-display">
+                    <div class="score-circle" id="scoreCircle">
+                        <div class="score-text" id="scoreText">0%</div>
+                    </div>
+                    <div class="score-details">
+                        <h3 id="scoreMessage">درجتك</h3>
+                        <p class="score-subtitle" id="performanceText">راجع الشروحات للتحسين</p>
+                        <div class="quiz-stats">
+                            <div class="stat-mini">
+                                <i class="fas fa-list-ol"></i>
+                                <span>الأسئلة: <strong id="totalQuestionsResult">0</strong></span>
+                            </div>
+                            <div class="stat-mini">
+                                <i class="fas fa-clock"></i>
+                                <span>الوقت: <strong id="quizTime">--:--</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-breakdown">
+                    <div class="result-stat correct-stat">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="correctCount">0</div>
+                            <div class="stat-label">صحيحة</div>
+                            <div class="stat-percentage" id="correctPercentage">0%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-stat incorrect-stat">
+                        <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="incorrectCount">0</div>
+                            <div class="stat-label">خاطئة</div>
+                            <div class="stat-percentage" id="incorrectPercentage">0%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-stat skipped-stat">
+                        <div class="stat-icon"><i class="fas fa-forward"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="skippedCount">0</div>
+                            <div class="stat-label">متخطاة</div>
+                            <div class="stat-percentage" id="skippedPercentage">0%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button id="reviewBtn" class="nav-btn review">
+                        <i class="fas fa-chart-bar"></i>
+                        مراجعة الإجابات
+                    </button>
+                    
+                    <button id="newQuizBtn" class="nav-btn new-quiz">
+                        <i class="fas fa-plus-circle"></i>
+                        اختبار جديد
+                    </button>
+                    
+                    <button id="restartBtn" class="nav-btn restart">
+                        <i class="fas fa-redo"></i>
+                        إعادة الاختبار
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p class="copyright">&copy; 2025 عبدالرحمن أشرف -- قسم الذكاء الاصطناعي --. جميع الحقوق محفوظة.</p>
+                    <p class="footer-hint">اختر عدد الأسئلة، ثم ابدأ الاختبار. تظهر التغذية الراجعة الفورية لكل إجابة.</p>
+                </div>
+                <div class="footer-stats">
+                    <div class="stat">
+                        <i class="fas fa-database"></i>
+                        <span>الأسئلة: <strong id="totalQ">30</strong></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-book"></i>
+                        <span>الموضوع: الرسوم الانسيابية في IT</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
